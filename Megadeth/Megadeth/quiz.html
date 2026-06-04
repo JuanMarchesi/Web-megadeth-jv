@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Megadeth</title>
+
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+
+<div id="titulo">
+    <img src="quiz.png" alt="Quiz Megadeth" width="500">
+</div>
+
+<div id="opciones">
+
+    <a href="discos.html">Discos</a>
+
+    <div class="dropdown">
+        <span>Integrantes</span>
+
+        <div class="dropdown-content">
+            <p><a href="Dave.html">Mustaine</a></p>
+            <p><a href="Teemu.html">Teemu</a></p>
+            <p><a href="James.html">James</a></p>
+            <p><a href="Dirk.html">Dirk</a></p>
+        </div>
+    </div>
+
+    <a href="https://shop.megadeth.com">Tienda</a>
+    <a href="Lineadetiempo.html">Línea de Tiempo</a>
+    <a href="Inicio.html">Inicio</a>
+
+</div>
+
+<section class="quiz">
+
+    <h1>¿Cuánto sabés de Megadeth?</h1>
+
+    <div class="pregunta">
+        <p>1. ¿En qué año se fundó Megadeth?</p>
+        <label><input type="radio" name="p1" value="0"> 1981</label>
+        <label><input type="radio" name="p1" value="1"> 1983</label>
+        <label><input type="radio" name="p1" value="0"> 30/5/2026 en Budapest, Hungría</label>
+    </div>
+
+    <div class="pregunta">
+        <p>2. ¿Quién fundó Megadeth?</p>
+        <label><input type="radio" name="p2" value="0"> Mikel Arteta</label>
+        <label><input type="radio" name="p2" value="1"> Dave Mustaine</label>
+        <label><input type="radio" name="p2" value="0"> David Ellefson</label>
+    </div>
+
+    <div class="pregunta">
+        <p>3. ¿Qué álbum contiene "Holy Wars... The Punishment Due"?</p>
+        <label><input type="radio" name="p3" value="0"> Countdown to Extinction</label>
+        <label><input type="radio" name="p3" value="1"> Rust in Peace</label>
+        <label><input type="radio" name="p3" value="0"> Youthanasia</label>
+    </div>
+
+    <div class="pregunta">
+        <p>4. ¿Cuál fue el primer álbum de estudio de Megadeth?</p>
+        <label><input type="radio" name="p4" value="0"> Rust in Peace</label>
+        <label><input type="radio" name="p4" value="1"> Killing Is My Business... And Business Is Good!</label>
+        <label><input type="radio" name="p4" value="0"> Peace Sells... But Who's Buying?</label>
+    </div>
+
+    <div class="pregunta">
+        <p>5. ¿Cuál fue el álbum ganador del Grammy para Megadeth?</p>
+        <label><input type="radio" name="p5" value="1"> Dystopia</label>
+        <label><input type="radio" name="p5" value="0"> Endgame</label>
+        <label><input type="radio" name="p5" value="0"> United Abominations</label>
+    </div>
+
+    <div class="pregunta">
+        <p>6. ¿Cuál de estos álbumes fue publicado en 1994?</p>
+        <label><input type="radio" name="p6" value="0"> Risk</label>
+        <label><input type="radio" name="p6" value="0"> Cryptic Writings</label>
+        <label><input type="radio" name="p6" value="1"> Youthanasia</label>
+    </div>
+
+    <button type="button" onclick="corregirQuiz()">
+        Ver resultado
+    </button>
+
+    <button type="button" id="reiniciar" onclick="reiniciarQuiz()">
+        Reiniciar Quiz
+    </button>
+
+    <h2 id="resultado"></h2>
+        <img id="gifResultado" src="Salvo el futbol.gif" alt="Vic Rattlehead" style="display:none; margin:20px auto; max-width:300px;">
+</section>
+
+<script src="quiz.js"></script>
+
+<div class="player">
+
+    <img id="cover" src="covers/lettherebeshred.jpg" class="cover">
+
+    <div class="info">
+
+        <div class="song">Let There Be Shred</div>
+
+        <div class="album">Megadeth (2026)</div>
+
+    </div>
+
+    <button id="prev">⏮</button>
+
+    <audio id="audio" controls autoplay></audio>
+
+    <button id="next">⏭</button>
+
+</div>
+
+<script>
+
+const canciones = [
+
+    {
+        titulo: "A Tout Le Monde",
+        album: "Youthanasia",
+        archivo: "A Tout Le Monde (Remastered 2004).mp3",
+        portada: "youtha.jpg"
+    },
+
+    {
+        titulo: "Crush 'Em",
+        album: "Risk",
+        archivo: "Crush 'Em.mp3",
+        portada: "Risk.jpg"
+    },
+
+    {
+        titulo: "Die Dead Enough",
+        album: "The System Has Failed",
+        archivo: "Die Dead Enough (2019 - Remaster).mp3",
+        portada: "The_system.jpg"
+    },
+
+    {
+        titulo: "Let There Be Shred",
+        album: "Megadeth (2026)",
+        archivo: "Let There Be Shred.mp3",
+        portada: "Letthere.jpg"
+    },
+
+    {
+        titulo: "Peace Sells",
+        album: "Peace Sells... But Who's Buying?",
+        archivo: "Peace Sells (Remastered).mp3",
+        portada: "peace.jpg"
+    },
+
+    {
+        titulo: "She-Wolf",
+        album: "Cryptic Writings",
+        archivo: "She-Wolf.mp3",
+        portada: "cryptic.jpg"
+    },
+
+    {
+        titulo: "Tornado Of Souls",
+        album: "Rust In Peace",
+        archivo: "Tornado Of Souls.mp3",
+        portada: "Rust.jpg"
+    }
+
+];
+
+let actual = 4; 
+
+const audio = document.getElementById("audio");
+
+const song = document.querySelector(".song");
+
+const album = document.querySelector(".album");
+
+const cover = document.getElementById("cover");
+
+function cargarCancion(i){
+
+    actual = i;
+
+    audio.src = canciones[i].archivo;
+
+    song.textContent = canciones[i].titulo;
+
+    album.textContent = canciones[i].album;
+
+    cover.src = canciones[i].portada;
+
+    audio.play();
+
+}
+
+document.getElementById("next").onclick = () => {
+
+    actual++;
+
+    if(actual >= canciones.length) actual = 0;
+
+    cargarCancion(actual);
+
+};
+
+document.getElementById("prev").onclick = () => {
+
+    actual--;
+
+    if(actual < 0) actual = canciones.length - 1;
+
+    cargarCancion(actual);
+
+};
+
+audio.addEventListener("ended", () => {
+
+    actual++;
+
+    if(actual >= canciones.length) actual = 0;
+
+    cargarCancion(actual);
+
+});
+
+cargarCancion(actual);
+
+</script>
+
+</body>
+</html>

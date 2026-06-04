@@ -1,0 +1,450 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* FONDO */
+
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background: url("megadeth-vicandthe-captain-fantasy-artwork-k8ugi9g0wfa1hi5s.jpg");
+    background-size: cover;
+    background-position: center;
+
+    z-index: -1;
+}
+
+/* TITULO */
+
+#titulo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding-top: 30px;
+    padding-bottom: 40px;
+}
+
+#titulo img{
+    width: 500px;
+    max-width: 90%;
+}
+
+/* MENU */
+
+#opciones{
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 40px;
+
+    margin-bottom: 50px;
+}
+
+#opciones a,
+.dropdown span{
+    text-decoration: none;
+
+    font-size: 32px;
+    font-weight: bold;
+
+    text-transform: uppercase;
+
+    color: #ffcc66;
+
+    font-family: serif;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    text-shadow:
+        1px 1px 0 #5a2a00,
+        2px 2px 0 #5a2a00,
+        3px 3px 8px black;
+
+    transition: .3s;
+}
+
+#opciones a:hover,
+.dropdown span:hover{
+    color: #ffe7a3;
+
+    text-shadow:
+        0 0 10px #ffcc66,
+        0 0 20px #ff9900,
+        0 0 30px black;
+}
+
+/* DROPDOWN */
+
+.dropdown{
+    position: relative;
+    z-index: 9999;
+}
+
+.dropdown-content{
+    display: none;
+
+    position: absolute;
+
+    top: 45px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: rgba(0,0,0,.95);
+
+    border: 1px solid #b68b2d;
+    border-radius: 10px;
+
+    padding: 15px;
+
+    min-width: 200px;
+}
+
+.dropdown-content p{
+    margin: 0;
+}
+
+.dropdown-content a{
+    display: block;
+
+    padding: 10px;
+
+    font-size: 22px;
+
+    color: #ffcc66;
+}
+
+.dropdown:hover .dropdown-content{
+    display: block;
+}
+
+/* QUIZ */
+
+.quiz{
+    width: 90%;
+    max-width: 900px;
+
+    margin: auto;
+
+    background: rgba(15,15,15,.9);
+
+    border: 1px solid rgba(255,255,255,.1);
+
+    border-radius: 18px;
+
+    padding: 40px;
+
+    backdrop-filter: blur(5px);
+
+    box-shadow:
+        0 0 20px rgba(0,0,0,.7),
+        0 0 25px rgba(255,140,0,.08);
+}
+
+.quiz h1{
+    text-align: center;
+
+    font-size: 45px;
+
+    color: #ffcc66;
+
+    margin-bottom: 40px;
+
+    text-shadow:
+        0 0 10px rgba(255,204,102,.4);
+}
+
+.pregunta{
+    margin-bottom: 35px;
+}
+
+.pregunta p{
+    font-size: 22px;
+    font-weight: bold;
+
+    color: #ffcc66;
+
+    margin-bottom: 15px;
+}
+
+.pregunta label{
+    display: block;
+
+    margin: 10px 0;
+
+    font-size: 18px;
+
+    cursor: pointer;
+}
+
+/* BOTONES */
+
+button{
+    display: block;
+
+    margin: 25px auto;
+
+    padding: 14px 30px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    background: #b68b2d;
+    color: black;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+button:hover{
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 15px rgba(255,204,102,.4);
+}
+
+#reiniciar{
+    display: none;
+
+    background: #444;
+    color: white;
+}
+
+/* RESULTADO */
+
+#resultado{
+    text-align: center;
+
+    margin-top: 25px;
+
+    font-size: 28px;
+
+    color: #ffcc66;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    #opciones{
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #opciones a,
+    .dropdown span{
+        font-size: 25px;
+    }
+
+    .quiz h1{
+        font-size: 30px;
+    }
+
+    .pregunta p{
+        font-size: 18px;
+    }
+}
+
+#gifResultado{
+
+    display: none;
+
+    margin: 25px auto;
+
+    max-width: 300px;
+
+    width: 100%;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 0 15px rgba(255,204,102,.3);
+}
+
+/* PLAYER */
+
+.player{
+
+    position: fixed;
+
+    bottom: 20px;
+
+    left: 20px;
+
+    z-index: 9999;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 10px 15px;
+
+    background: rgba(0,0,0,0.75);
+
+    border: 1px solid rgba(255,180,0,0.25);
+
+    border-radius: 12px;
+
+    backdrop-filter: blur(8px);
+
+    box-shadow:
+    0 0 20px rgba(0,0,0,0.7);
+}
+
+/* PORTADA */
+
+.cover{
+
+    width: 60px;
+
+    height: 60px;
+
+    object-fit: cover;
+
+    border-radius: 6px;
+
+    border: 1px solid #333;
+}
+
+/* INFO */
+
+.info{
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+.song{
+
+    color: white;
+
+    font-size: 13px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+}
+
+.album{
+
+    color: #999;
+
+    font-size: 11px;
+
+    margin-top: 3px;
+}
+
+/* AUDIO */
+
+.player audio{
+
+    width: 230px;
+
+    height: 28px;
+
+    opacity: 0.85;
+
+    filter:
+    grayscale(1)
+    contrast(1.2)
+    brightness(0.8);
+
+    border-radius: 10px;
+}
+
+.player{
+
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px;
+
+    background: rgba(0,0,0,.85);
+
+    border: 1px solid #ff6600;
+
+    border-radius: 12px;
+
+    box-shadow: 0 0 20px rgba(255,100,0,.4);
+}
+
+.player audio{
+    width: 220px;
+}
+
+.song{
+    color:white;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.album{
+    color:#999;
+    font-size:11px;
+}
+
+#prev,
+#next{
+
+    width:35px;
+    height:35px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#ff6600;
+
+    color:white;
+
+    cursor:pointer;
+}
+
+.cover{
+
+    width: 60px;
+    height: 60px;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+
+    border: 2px solid #ff6600;
+
+    box-shadow: 0 0 10px rgba(255,102,0,.5);
+
+    flex-shrink: 0;
+}

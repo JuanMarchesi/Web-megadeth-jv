@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<head>>
+
+<title>DAVE MUSTAINE</title>
+
+
+
+<link rel="stylesheet" href="estiloInte.css">
+</head>
+
+<body>
+    <div id="opciones">
+
+    <a href="discos.html">Discos</a>
+
+    <div class="dropdown">
+
+      <span>Integrantes</span>
+
+      <div class="dropdown-content">
+
+        <p><a href="Dave.html">Mustaine</a></p>
+
+        <p><a href="Teemu.html">Teemu</a></p>
+
+        <p><a href="James.html">James</a></p>
+
+        <p><a href="Dirk.html">Dirk</a></p>
+
+      </div>
+
+    </div>
+
+    <a href="https://shop.megadeth.com">Tienda</a>
+
+    <a href="Lineadetiempo.html">Linea de Tiempo</a>
+    
+    <a href="Inicio.html">Inicio</a>
+
+    <a href="quiz.html">quiz</a>
+
+   
+
+  </div>
+
+<div class="overlay"></div>
+
+<div class="container">
+<img src="https://www.megadeth.com/cdn/shop/files/dave_1.jpg?v=1759332891" alt="1984">
+    <div class="left">
+
+    </div>
+
+    <div class="right">
+
+        <h1>DAVE MUSTAINE</h1>
+
+        <div class="line"></div>
+
+        <div class="info">
+
+            <p><strong>Fecha de nacimiento:</strong> 13/09/1961</p>
+            <p><strong>Rol en la banda:</strong>Cantante y guitarrista </p>
+            <p><strong>Lugar:</strong> Estados Unidos, La mesa, California</p>
+            <p><strong>Altura:</strong> 183cm</p>
+            <p><strong>Peso:</strong> 84Kg</p>
+            <p><strong>Ojos:</strong> Azules</p>
+            <p><strong>Pelo:</strong> Rojo</p>
+            <p><strong>Estado Civil:</strong> Casado</p>
+            <p><strong>Hermanos:</strong> Tres hermanos</p>
+            <p><strong>Primera banda:</strong>Panic</p>
+            <p><strong>Otras bandas:</strong>MD.45, Metallica</p>
+
+        </div>
+
+        <h2>INICIO EN LA BANDA</h2>
+
+        <div class="line"></div>
+
+        <div class="Inicio">
+            <p>Dave Mustaine es el fundador, líder, guitarrista y principal compositor de Megadeth. Antes de crear la banda, formó parte de Metallica a comienzos de los años 80, pero fue expulsado en 1983 debido a problemas personales y conflictos internos. Después de abandonar Metallica, Mustaine decidió crear su propia banda con un sonido más rápido, técnico y agresivo. Así nació Megadeth en Los Ángeles, junto al bajista David Ellefson. Con el tiempo, la banda se convirtió en una de las más importantes del thrash metal, formando parte del grupo conocido como “The Big Four” junto a Metallica, Slayer y Anthrax. Dave es reconocido por su estilo de guitarra complejo, su voz característica y por liderar Megadeth durante más de cuatro décadas.
+</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="player">
+
+    <img id="cover" src="covers/lettherebeshred.jpg" class="cover">
+
+    <div class="info">
+
+        <div class="song">Let There Be Shred</div>
+
+        <div class="album">Megadeth (2026)</div>
+
+    </div>
+
+    <button id="prev">⏮</button>
+
+    <audio id="audio" controls autoplay></audio>
+
+    <button id="next">⏭</button>
+
+</div>
+
+<script>
+
+const canciones = [
+
+    {
+        titulo: "A Tout Le Monde",
+        album: "Youthanasia",
+        archivo: "A Tout Le Monde (Remastered 2004).mp3",
+        portada: "youtha.jpg"
+    },
+
+    {
+        titulo: "Crush 'Em",
+        album: "Risk",
+        archivo: "Crush 'Em.mp3",
+        portada: "Risk.jpg"
+    },
+
+    {
+        titulo: "Die Dead Enough",
+        album: "The System Has Failed",
+        archivo: "Die Dead Enough (2019 - Remaster).mp3",
+        portada: "The_system.jpg"
+    },
+
+    {
+        titulo: "Let There Be Shred",
+        album: "Megadeth (2026)",
+        archivo: "Let There Be Shred.mp3",
+        portada: "Letthere.jpg"
+    },
+
+    {
+        titulo: "Peace Sells",
+        album: "Peace Sells... But Who's Buying?",
+        archivo: "Peace Sells (Remastered).mp3",
+        portada: "peace.jpg"
+    },
+
+    {
+        titulo: "She-Wolf",
+        album: "Cryptic Writings",
+        archivo: "She-Wolf.mp3",
+        portada: "cryptic.jpg"
+    },
+
+    {
+        titulo: "Tornado Of Souls",
+        album: "Rust In Peace",
+        archivo: "Tornado Of Souls.mp3",
+        portada: "Rust.jpg"
+    }
+
+];
+
+let actual = 0; 
+
+const audio = document.getElementById("audio");
+
+const song = document.querySelector(".song");
+
+const album = document.querySelector(".album");
+
+const cover = document.getElementById("cover");
+
+function cargarCancion(i){
+
+    actual = i;
+
+    audio.src = canciones[i].archivo;
+
+    song.textContent = canciones[i].titulo;
+
+    album.textContent = canciones[i].album;
+
+    cover.src = canciones[i].portada;
+
+    audio.play();
+
+}
+
+document.getElementById("next").onclick = () => {
+
+    actual++;
+
+    if(actual >= canciones.length) actual = 0;
+
+    cargarCancion(actual);
+
+};
+
+document.getElementById("prev").onclick = () => {
+
+    actual--;
+
+    if(actual < 0) actual = canciones.length - 1;
+
+    cargarCancion(actual);
+
+};
+
+audio.addEventListener("ended", () => {
+
+    actual++;
+
+    if(actual >= canciones.length) actual = 0;
+
+    cargarCancion(actual);
+
+});
+
+cargarCancion(actual);
+
+</script>
+
+<footer class="footer">
+
+
+        <div class="integrantes fondo">
+
+            <div class="member">
+
+                <a href="Dave.html" target="_blank"><img src="mustaine-fondo.jpg" width="300" height="300" ></a>
+
+            </div>
+
+            <div class="member">
+
+                 <a href="Temuu.html" target="_blank"><img src="teemu-fondo.webp" width="300" height="300" ></a>
+
+            </div>
+
+            <div class="member">
+
+                <a href="James.html" target="_blank"><img src="james-fondo.jpg" width="300" height="300" ></a>
+
+            </div>
+
+            <div class="member">
+
+                <a href="Dirk.html" target="_blank"><img src="dirk-fondo.jpg" width="300" height="300" ></a>
+
+            </div>
+
+        </div>
+
+        <div class="logo-fondo">
+
+            <img src="megadeth-fondo.webp">
+
+        </div>
+
+
+</body>
+</html>

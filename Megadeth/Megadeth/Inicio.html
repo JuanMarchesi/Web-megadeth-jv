@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+
+  <title>Megadeth</title>
+
+  <link rel="stylesheet" href="estiloinicio.css">
+</head>
+
+<body>
+
+
+  <div class="titulo">
+    <img src="megadeth.png" height="140" width="650">
+  </div>
+
+  <div id="opciones">
+
+    <a href="discos.html">Discos</a>
+
+    <div class="dropdown">
+
+      <span>Integrantes</span>
+
+      <div class="dropdown-content">
+
+        <p><a href="Dave.html">Mustaine</a></p>
+
+        <p><a href="Teemu.html">Teemu</a></p>
+
+        <p><a href="James.html">James</a></p>
+
+        <p><a href="Dirk.html">Dirk</a></p>
+
+      </div>
+
+    </div>
+
+    <a href="https://shop.megadeth.com">Tienda</a>
+
+    <a href="Lineadetiempo.html">Linea de Tiempo</a>
+
+    <a href="quiz.html">quiz</a>
+   
+
+  </div>
+
+
+  <div id="ultimas-noticias">
+
+    <h1>Ultimas noticias</h1>
+
+    <a href="https://www.billboard.com/music/chart-beat/megadeth-first-number-one-album-billboard-200-chart-1236169046/" target="_blank"><img src="https://www.megadeth.com/cdn/shop/articles/Megadeth-Billboard.png?v=1772667588" width="300" height="300"></a>
+    <a href="https://www.megadeth.com/pages/tour" target="_blank"><img src="https://www.megadeth.com/cdn/shop/articles/MEGADETH_v3_TOUR__1080x1350_1.png?v=1772667329" width="300" height="300"></a>
+    <a href="https://www.hellpress.com/noticias/iron-maiden-recluta-megadeth-anthrax-gira-run-for-your-lives/" target="_blank"><img src="https://www.megadeth.com/cdn/shop/files/IronMaiden_1080x1080_AUSNZ.webp" width="300" height="300"></a>
+    
+    <h1>Ultimos lanzamientos</h1>
+    
+    <a href="https://open.spotify.com/embed/album/6ouAFvDtaYWB7PdGaRtJGq?utm_source=generator" target="_blank"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029259659bd5b7332b9bfa8860" width="300" height="300" ></a>
+    <a href="https://open.spotify.com/embed/album/1ziUtOuRT545OI4cnHEMhC?utm_source=generator" target="_blank"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0262c843dbee54435efe80987f" width="300" height="300" ></a>
+    <a href="https://open.spotify.com/embed/album/4sP7CAPrmdBD1ojBBrPxiV?utm_source=generator" target="_blank"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02db38819ff1e73809f8be6107" width="300" height="300" ></a>
+
+
+
+  </div>
+
+   <footer class="footer">
+
+
+        <div class="integrantes fondo">
+
+            <div class="member">
+
+                <a href="Dave.html" target="_blank"><img src="mustaine-fondo.jpg" width="300" height="300" ></a>
+
+            </div>
+
+            <div class="member">
+
+                 <a href="Temuu.html" target="_blank"><img src="teemu-fondo.webp" width="300" height="300" ></a>
+
+            </div>
+
+            <div class="member">
+
+                <a href="James.html" target="_blank"><img src="james-fondo.jpg" width="300" height="300" ></a>
+
+            </div>
+
+            <div class="member">
+
+                <a href="Dirk.html" target="_blank"><img src="dirk-fondo.jpg" width="300" height="300" ></a>
+
+            </div>
+
+        </div>
+
+        <div class="logo-fondo">
+
+            <img src="megadeth-fondo.webp">
+
+        </div>
+
+
+
+<div class="player">
+
+    <img id="cover" src="covers/lettherebeshred.jpg" class="cover">
+
+    <div class="info">
+
+        <div class="song">Let There Be Shred</div>
+
+        <div class="album">Megadeth (2026)</div>
+
+    </div>
+
+    <button id="prev">⏮</button>
+
+    <audio id="audio" controls autoplay></audio>
+
+    <button id="next">⏭</button>
+
+</div>
+
+<script>
+
+const canciones = [
+
+    {
+        titulo: "A Tout Le Monde",
+        album: "Youthanasia",
+        archivo: "A Tout Le Monde (Remastered 2004).mp3",
+        portada: "youtha.jpg"
+    },
+
+    {
+        titulo: "Crush 'Em",
+        album: "Risk",
+        archivo: "Crush 'Em.mp3",
+        portada: "Risk.jpg"
+    },
+
+    {
+        titulo: "Die Dead Enough",
+        album: "The System Has Failed",
+        archivo: "Die Dead Enough (2019 - Remaster).mp3",
+        portada: "The_system.jpg"
+    },
+
+    {
+        titulo: "Let There Be Shred",
+        album: "Megadeth (2026)",
+        archivo: "Let There Be Shred.mp3",
+        portada: "Letthere.jpg"
+    },
+
+    {
+        titulo: "Peace Sells",
+        album: "Peace Sells... But Who's Buying?",
+        archivo: "Peace Sells (Remastered).mp3",
+        portada: "peace.jpg"
+    },
+
+    {
+        titulo: "She-Wolf",
+        album: "Cryptic Writings",
+        archivo: "She-Wolf.mp3",
+        portada: "cryptic.jpg"
+    },
+
+    {
+        titulo: "Tornado Of Souls",
+        album: "Rust In Peace",
+        archivo: "Tornado Of Souls.mp3",
+        portada: "Rust.jpg"
+    }
+
+];
+
+let actual = 3; 
+
+const audio = document.getElementById("audio");
+
+const song = document.querySelector(".song");
+
+const album = document.querySelector(".album");
+
+const cover = document.getElementById("cover");
+
+function cargarCancion(i){
+
+    actual = i;
+
+    audio.src = canciones[i].archivo;
+
+    song.textContent = canciones[i].titulo;
+
+    album.textContent = canciones[i].album;
+
+    cover.src = canciones[i].portada;
+
+    audio.play();
+
+}
+
+document.getElementById("next").onclick = () => {
+
+    actual++;
+
+    if(actual >= canciones.length) actual = 0;
+
+    cargarCancion(actual);
+
+};
+
+document.getElementById("prev").onclick = () => {
+
+    actual--;
+
+    if(actual < 0) actual = canciones.length - 1;
+
+    cargarCancion(actual);
+
+};
+
+audio.addEventListener("ended", () => {
+
+    actual++;
+
+    if(actual >= canciones.length) actual = 0;
+
+    cargarCancion(actual);
+
+});
+
+cargarCancion(actual);
+
+</script>
+
+  <script src="efectofuego.js"></script>
+  <script src="easteregg.js"></script>
+</body>
+</html>
